@@ -17,11 +17,19 @@ The receiver itself can still be controlled over your network. It uses an older 
 
 ### Will it work with my receiver?
 
-| Receiver | Works? |
-|---|---|
-| NR1605 | Yes, this is the model it was built for |
-| Other Marantz network receivers from about the same time | Maybe. They may use the same commands, but none have been tested. |
-| Newer models that use a different command system, such as the SR6013 | No. Use Marantz's app. |
+The NR1605 is the only model this has been used with. The others below are the best candidates, based on their age and on reports that several of them use the same kind of commands. **None of them have been tested with this app.**
+
+| Group | Models | Chance it works |
+|---|---|---|
+| **Built for** | NR1605 | Works |
+| **Marantz 2014** | SR5009, SR6009, SR7009, AV7702 | Very good, not tested |
+| **Marantz 2013** | NR1504, NR1604, SR5008, SR6008, SR7008 | Very good, not tested |
+| **Denon 2014** (Marantz's sister brand) | AVR-X1100W, AVR-X2100W, AVR-X3100W, AVR-X4100W, AVR-X5200W | Good, not tested |
+| **Marantz 2011–2012** | NR1602, NR1603, SR5006, SR5007, SR6007, SR7007 | Possible, not tested |
+| **Marantz 2015** | NR1506, NR1606, SR5010, SR6010, SR7010 | Possible, but Marantz's own app supports these |
+| **2016 and newer** | Such as the SR6013 | Unlikely. Most use different commands, so use the manufacturer's app. |
+
+On other models, some source buttons may not match your receiver's inputs, especially on Denon.
 
 **To check yours**, open this address in a browser on your home network, using your receiver's IP address:
 
@@ -30,6 +38,8 @@ http://YOUR-RECEIVER-IP/goform/formMainZone_MainZoneXml.xml
 ```
 
 If you see text that includes `MasterVolume` and `InputFuncSelect`, there's a good chance it will work. If you get an error or a different page, it probably won't.
+
+**Tried it on another model?** Please [open an issue](https://github.com/stevenrasbach/marantz/issues) with your model number and which of these worked: power, volume, mute, sources and sleep timer. I'll update the table.
 
 ## What it controls
 
