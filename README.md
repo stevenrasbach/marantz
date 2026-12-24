@@ -33,7 +33,7 @@ If you see text that includes `MasterVolume` and `InputFuncSelect`, there's a go
 
 ## What it controls
 
-- Power on and standby
+- Power on and standby. **Turning it off takes two presses** to prevent accidents: press once, then again within 3 seconds while the button is red. Turning it on takes one.
 - Volume, with a slider or hold-to-repeat buttons, and mute
 - 15 sources, including Blu-ray, Bluetooth, TV audio and internet radio
 - Sleep timer: 30, 60 or 90 minutes
