@@ -2,7 +2,7 @@
 
 A web page that controls an older Marantz network receiver from any phone, tablet or computer in your home. It was built for the **Marantz NR1605**.
 
-It runs in **Docker** on a computer or server in your home. There's nothing to build and no account to create. [Jump to the install steps](#install-with-docker).
+It runs in **Docker** on a computer or server in your home. There's nothing to build and no account to create. [Jump to the install steps](#install-with-docker), or if you've never used Docker, follow the [beginner's guide](docs/docker-for-beginners.md).
 
 <p>
   <img src="docs/desktop.png" width="540" alt="Marantz Control on a computer, with power, volume, source and sleep timer controls">
@@ -53,6 +53,8 @@ If you see text that includes `MasterVolume` and `InputFuncSelect`, there's a go
 It controls the main zone only.
 
 ## Install with Docker
+
+> **New to Docker?** The [step-by-step beginner's guide](docs/docker-for-beginners.md) explains what it is in plain English and walks you through everything on a Windows PC or Mac.
 
 You need:
 
