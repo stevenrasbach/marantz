@@ -2,6 +2,8 @@
 
 A web page that controls an older Marantz network receiver from any phone, tablet or computer in your home. It was built for the **Marantz NR1605**.
 
+**This is an unofficial, free project.** It isn't made, supported or endorsed by Marantz or Denon.
+
 It runs in **Docker** on a computer or server in your home. There's nothing to build and no account to create. [Jump to the install steps](#install-with-docker), or if you've never used Docker, follow the [beginner's guide](docs/docker-for-beginners.md).
 
 <p>
@@ -31,7 +33,7 @@ The NR1605 is the only model this has been used with. The others below are the b
 | **Marantz 2015** | NR1506, NR1606, SR5010, SR6010, SR7010 | Possible, but Marantz's own app supports these |
 | **2016 and newer** | Such as the SR6013 | Unlikely. Most use different commands, so use the manufacturer's app. |
 
-On other models, some source buttons may not match your receiver's inputs, especially on Denon.
+**Use it at your own risk**, especially on a model that hasn't been tested. On other models, some source buttons may not match your receiver's inputs, especially on Denon.
 
 **To check yours**, open this address in a browser on your home network, using your receiver's IP address:
 
@@ -46,7 +48,7 @@ If you see text that includes `MasterVolume` and `InputFuncSelect`, there's a go
 ## What it controls
 
 - Power on and standby. **Turning it off takes two presses** to prevent accidents: press once, then again within 3 seconds while the button is red. Turning it on takes one.
-- Volume, with a slider or hold-to-repeat buttons, and mute
+- Volume, with a slider or hold-to-repeat buttons, and mute. **The slider jumps to wherever you tap**, so the app won't go above 0 dB (80 on a 0–98 display). That can still be very loud. If your receiver has a volume limit setting, use it too.
 - 15 sources, including Blu-ray, Bluetooth, TV audio and internet radio
 - Sleep timer: 30, 60 or 90 minutes
 
@@ -170,7 +172,7 @@ There's no password, so anyone on your network can use the page. Don't open its 
 
 ## How it works
 
-`index.html` is the whole app. Docker runs the standard `nginx:alpine` web server, which serves that page and passes commands to the receiver, because browsers block a web page from contacting the receiver directly.
+`index.html` is the whole app, and its fonts are in the `fonts` folder. Nothing is loaded from the internet when you use it. Docker runs the standard `nginx:alpine` web server, which serves that page and passes commands to the receiver, because browsers block a web page from contacting the receiver directly.
 
 | Action | Request sent to the receiver |
 |---|---|
@@ -183,6 +185,8 @@ There's no password, so anyone on your network can use the page. Don't open its 
 
 ## License
 
-[GNU General Public License v3.0](LICENSE)
+[MIT License with the Commons Clause](LICENSE). In short, you're free to use, change and share this app, including at a business, but you can't sell it. The LICENSE file has the full terms.
 
-This is an unofficial project. It isn't affiliated with or endorsed by Marantz, whose name is a trademark of its owner.
+The fonts have their own license, the SIL Open Font License: [Bebas Neue](fonts/LICENSE-bebas-neue.txt) and [DM Mono](fonts/LICENSE-dm-mono.txt).
+
+This project comes with no warranty. It isn't affiliated with or endorsed by Marantz or Denon. Those names are trademarks of their owner and are used only to describe which receivers the app works with.
