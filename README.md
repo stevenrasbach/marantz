@@ -2,6 +2,8 @@
 
 A web page that controls an older Marantz network receiver from any phone, tablet or computer in your home. It was built for the **Marantz NR1605**.
 
+It runs in **Docker** on a computer or server in your home. There's nothing to build and no account to create. [Jump to the install steps](#install-with-docker).
+
 <p>
   <img src="docs/desktop.png" width="540" alt="Marantz Control on a computer, with power, volume, source and sleep timer controls">
   <img src="docs/phone.png" width="235" alt="Marantz Control on a phone">
@@ -50,9 +52,30 @@ If you see text that includes `MasterVolume` and `InputFuncSelect`, there's a go
 
 It controls the main zone only.
 
-## Set it up
+## Install with Docker
 
-You need the receiver connected to your home network, and a computer or server that stays on and has Docker with Compose.
+You need:
+
+- The receiver connected to your home network
+- A computer or server that stays on, such as a Linux server, NAS or Raspberry Pi
+- [Docker](https://docs.docker.com/get-started/get-docker/) with Docker Compose on that computer. Docker Desktop includes Compose.
+- Git, to download the app
+
+### Quick start
+
+If you already use Docker, this is all you need:
+
+```bash
+git clone https://github.com/stevenrasbach/marantz.git
+cd marantz
+cp .env.example .env
+nano .env                # set RECEIVER_IP to your receiver's address
+docker compose up -d
+```
+
+Then open `http://YOUR-SERVER-IP:8088`.
+
+The rest of this section covers the same steps in more detail.
 
 ### 1. Find your receiver's IP address
 
@@ -90,11 +113,15 @@ Save the file. In nano, press **Ctrl+O**, **Enter**, then **Ctrl+X**.
 
 This is the only place the address goes. Change `PORT` only if something else already uses 8088.
 
-### 4. Start it
+### 4. Start the container
+
+In the `marantz` folder, run:
 
 ```bash
 docker compose up -d
 ```
+
+The first time, Docker downloads a small nginx web server image. The container starts again by itself after a reboot, as long as Docker does.
 
 On your phone or computer, open `http://YOUR-SERVER-IP:8088`. That's the address of the computer running Docker, not the receiver. The bottom of the page should say **Connected**.
 
@@ -107,12 +134,28 @@ On your phone or computer, open `http://YOUR-SERVER-IP:8088`. That's the address
 
 Edit `RECEIVER_IP` in `.env`, then run `docker compose up -d` again.
 
+## Manage the app
+
+Run these in the `marantz` folder:
+
+| To do this | Run this |
+|---|---|
+| Check that it's running | `docker compose ps` |
+| See the logs | `docker compose logs` |
+| Restart it | `docker compose restart` |
+| Stop and remove the container | `docker compose down` |
+| Update to the latest version | `git pull && docker compose up -d --force-recreate` |
+
+Updating and removing the container both leave your `.env` file alone.
+
 ## Troubleshooting
 
 | Problem | Try this |
 |---|---|
 | The page says **Unreachable** | Check the IP address in `.env`, that the receiver is plugged in and on your network, and that the test address above opens. |
 | Docker says `RECEIVER_IP` is missing | You haven't created `.env` yet, or the address is blank. See steps 2 and 3. |
+| Docker says the container name `marantz` is already in use | Another container has that name. Remove the old one if you don't need it, or change `container_name` in `docker-compose.yml`. |
+| Docker says the port is already allocated | Change `PORT` in `.env` to another number, such as 8089, and run `docker compose up -d` again. |
 | It won't turn the receiver on | Turn on network control in standby in the receiver's Network settings. |
 | The volume doesn't match the receiver's display | The app always shows decibels. If your receiver shows 0–98, subtract 80: 40 on the receiver is −40 dB here. |
 | A source works but isn't highlighted | This can happen if you've renamed that source on the receiver. |
@@ -125,7 +168,7 @@ There's no password, so anyone on your network can use the page. Don't open its 
 
 ## How it works
 
-`index.html` is the whole app. A small nginx web server serves it and passes commands to the receiver, because browsers block a web page from contacting the receiver directly.
+`index.html` is the whole app. Docker runs the standard `nginx:alpine` web server, which serves that page and passes commands to the receiver, because browsers block a web page from contacting the receiver directly.
 
 | Action | Request sent to the receiver |
 |---|---|
