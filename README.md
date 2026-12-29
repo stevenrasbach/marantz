@@ -1,6 +1,6 @@
 # Marantz Control for the NR1605
 
-A network-based remote control app that controls earlier versions of Marantz network receivers from any phone, tablet, or computer in your home. It was built for the **Marantz NR1605**, but should work with other models as well.
+A network-based remote control app that controls earlier versions of Marantz network receivers from any phone, tablet, or computer in your home. It was built for the **Marantz NR1605** and may work with [other models from around the same time](#will-it-work-with-my-receiver).
 
 Created by [Steven Rasbach](https://github.com/stevenrasbach), built with [Claude](https://claude.ai).
 
